@@ -5,6 +5,9 @@
   min-width: 0;
   margin: 0 auto;
   padding: 32px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
 
   @media (width <= 1000px) {
     padding: 16px;

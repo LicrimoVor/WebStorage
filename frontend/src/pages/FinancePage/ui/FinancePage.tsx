@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {FundingSplit} from '@/entities/Funding/FundingSplit';
 import {useFundingSplit} from '@/entities/Funding/split';
 import {useAuthSessionQuery} from '@/entities/Auth';
@@ -269,11 +270,7 @@ export function FinancePage() {
   };
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <Text as="h1" variant="display-1">
-          Финансы
-        </Text>
-        <div className={styles.headerActions}>
+      <PageHeader title="Финансы" actions={<><div className={styles.headerActions}>
           <ExportExcelButton
             dataset="finance_entries"
             params={{
@@ -284,8 +281,7 @@ export function FinancePage() {
             }}
           />
           <AddTransactionButton />
-        </div>
-      </header>
+        </div></>} />
       <div className={styles.summary}>
         <Card view="outlined">
           <Text color="secondary">Доходы</Text>

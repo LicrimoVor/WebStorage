@@ -28,6 +28,7 @@
 
 .logo {
   display: grid;
+  justify-self: center;
   width: 58px;
   height: 58px;
   color: var(--g-color-text-brand-contrast);
@@ -45,7 +46,17 @@
 }
 
 .heading {
-  gap: var(--g-spacing-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--g-spacing-3);
+
+  h1 {
+    min-width: 0;
+    font-size: clamp(22px, 5vw, 28px);
+  }
+
+  > button { flex-shrink: 0; }
 }
 
 .notice {

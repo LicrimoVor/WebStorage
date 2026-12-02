@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {ReleaseProductsButton} from '@/features/ProduceManufacturedItem/ui/ReleaseProductsButton';
 import {ExternalReceipt} from './ExternalReceipt';
 import {ImportStockJson} from "@/features/ImportStockJson";
@@ -53,7 +54,7 @@ export function SettingsPage() {
   const admin = Boolean(session.data && isAdmin(session.data));
   return (
     <main className={styles.page}>
-      <h1>Настройки</h1>
+      <PageHeader title="Настройки" />
       {session.data && (
         <AppearanceSettings
           key={session.data.username}
@@ -149,16 +150,16 @@ export function ReceiptPage() {
   }
   return (
     <main className={styles.page}>
-      <h1>Приход</h1>
-      <TabList value={receiptTab} onUpdate={setReceiptTab}><Tab value="materials">Материалы</Tab><Tab value="external">Внешние</Tab><Tab value="history">История приходов</Tab></TabList>
-      {receiptTab === "history" ? <History kind="receipts" /> : receiptTab === "external" ? <ExternalReceipt /> : <>
-      <ImportStockJson mode="receipt" catalog={rows.data ?? []} disabled={!rows.data || rows.isError || mutation.isPending}
+      <PageHeader title="Приход" actions={receiptTab === "materials" ? <ImportStockJson mode="receipt" catalog={rows.data ?? []} disabled={!rows.data || rows.isError || mutation.isPending}
         onImport={(document) => {
           setValues((current) => ({...current, ...Object.fromEntries(document.entries.map((entry) => [entry.id, {quantity: entry.quantity}]))}));
           if (document.comment !== undefined) setComment(document.comment);
           if (document.total_amount !== undefined) setAmount(document.total_amount);
           mutation.reset();
-        }} />
+        }} /> : undefined} />
+      <TabList value={receiptTab} onUpdate={setReceiptTab}><Tab value="materials">Материалы</Tab><Tab value="external">Внешние</Tab><Tab value="history">История приходов</Tab></TabList>
+      {receiptTab === "history" ? <History kind="receipts" /> : receiptTab === "external" ? <ExternalReceipt /> : <>
+
       <section className={styles.form}>
         <FundingSelect value={source} onChange={setSource} />
         <FundingSplit split={fundingSplit} primary={source} />
@@ -399,7 +400,7 @@ export function RepairsPage() {
   };
   return (
     <main className={styles.page}>
-      <h1>Ремонт</h1>
+      <PageHeader title="Ремонт" />
       <div className={styles.repairLayout}>
         <section className={styles.form}>
           {copiedFrom && (
@@ -588,7 +589,7 @@ export function ProductionPage() {
   });
   return (
     <main className={styles.page}>
-      <h1>Выпуск продукции</h1>
+      <PageHeader title="Выпуск продукции" />
       <section className={styles.form}>
         <h2>По активным планам</h2>
         {plans.data?.items.map((plan) => (

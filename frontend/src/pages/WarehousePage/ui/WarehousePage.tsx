@@ -1,3 +1,5 @@
+import {MaterialsTableActions} from '@/widgets/MaterialsTable/ui/MaterialsTableWidget';
+import {PageHeader} from '@/shared/ui/PageHeader';
 import { Button } from '@gravity-ui/uikit';
 import { ImportCatalogButton } from '@/features/ImportCatalog/ImportCatalogButton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -15,18 +17,17 @@ export function WarehousePage() {
   const setTab = (value: string) => {const next = new URLSearchParams(); next.set('tab', value); setParams(next);};
   const select = (id: string, ungrouped = false) => { const next = new URLSearchParams(params); next.set('group_id', id); if (ungrouped) next.set('ungrouped', 'true'); else next.delete('ungrouped'); next.set('page', '1'); setParams(next); };
   return <main className={styles.page}>
-    <div className={styles.row}>
-      <h1>Склад</h1>
-      <ImportCatalogButton kind="warehouse" />
+    <PageHeader title="Склад" actions={<>
+      <ImportCatalogButton kind="warehouse" /><MaterialsTableActions kind={tab === 'products' ? 'product' : 'all'} />
       <ManageInventoryGroupsButton defaultParentId={groups.data?.find((g) => g.id === params.get('group_id'))?.parent_id || params.get('group_id') || ''} />
       <Button onClick={() => navigate('/warehouse/revision')}>Ревизия</Button>
       <Button view="action" onClick={() => navigate('/warehouse/receipt')}>Приход</Button>
-    </div>
+    </>} />
     <div className={styles.row}>
       <Button selected={tab === 'materials'} onClick={() => setTab('materials')}>Материалы</Button>
       <Button selected={tab === 'products'} onClick={() => setTab('products')}>Продукты</Button>
     </div>
-    {tab === 'products' ? <MaterialsTableWidget key={tab} kind="product" /> : <div className={styles.warehouse}>
+    {tab === 'products' ? <MaterialsTableWidget hideActions key={tab} kind="product" /> : <div className={styles.warehouse}>
       <div className={tree.sidebarColumn}>
       <aside className={styles.sidebar} aria-label="Группы материалов">
         <nav className={tree.tree} aria-label="Фильтр по группе материалов">
@@ -50,7 +51,7 @@ export function WarehousePage() {
         </nav>
       </aside>
       </div>
-      <MaterialsTableWidget key={tab} kind="all" />
+      <MaterialsTableWidget hideActions key={tab} kind="all" />
     </div>}
   </main>;
 }

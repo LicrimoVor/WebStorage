@@ -8617,6 +8617,24 @@
                 "type": "null"
               }
             ]
+          },
+          "font_size": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 13.0,
+            "title": "Font Size",
+            "default": 13
+          },
+          "font_weight": {
+            "type": "integer",
+            "enum": [
+              400,
+              500,
+              600,
+              700
+            ],
+            "title": "Font Weight",
+            "default": 400
           }
         },
         "additionalProperties": false,

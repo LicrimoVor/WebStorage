@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {useAuthSessionQuery} from '@/entities/Auth';
 import {isAdmin} from '@/shared/lib/access';
 import {Select, TextArea, TextInput} from '@/shared/ui/FormControls';
@@ -234,13 +235,7 @@ export function OperationInstructionPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <Button view="flat" onClick={() => navigate(routes.operations)}>← Операции</Button>
-          <Text as="h1" variant="display-1">{query.data.operation_name}</Text>
-          <Text color="secondary">Техническая инструкция по выполнению операции</Text>
-        </div>
-        <div className={styles.headerActions}>
+      <PageHeader title={query.data.operation_name} description={<><Text color="secondary">Техническая инструкция по выполнению операции</Text></>} back={<><Button view="flat" onClick={() => navigate(routes.operations)}>← Операции</Button></>} actions={<><div className={styles.headerActions}>
           <Label theme={saveView.theme}>{saveView.text}</Label>
           <Button
             view="outlined"
@@ -258,8 +253,7 @@ export function OperationInstructionPage() {
           >
             Опубликовать
           </Button>
-        </div>
-      </header>
+        </div></>} />
 
       {error ? <Alert theme="danger" message={getErrorMessage(error)} /> : null}
 

@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {
   auditTitle,
   auditEntity,
@@ -138,11 +139,7 @@ export function AuditPage() {
   ];
   return (
     <main className={styles.root}>
-      <header>
-        <Text as="h1" variant="display-1">
-          Журнал событий
-        </Text>
-      </header>
+      <PageHeader title="Журнал событий" />
       <div className={styles.filters}>
         <TextInput
           value={search}

@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {Button, Card, Label, Text} from '@gravity-ui/uikit';
 import {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
@@ -30,21 +31,13 @@ export function ProcessPromptPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <Button view="flat" onClick={() => navigate(routes.processes)}>
-            ← Техпроцессы
-          </Button>
-          <Text as="h1" variant="display-1">
-            Промпт для генерации техпроцесса
-          </Text>
-          <Text color="secondary">
+      <PageHeader title="Промпт для генерации техпроцесса" description={<><Text color="secondary">
             Передайте этот Markdown вместе с описанием, изображениями, чертежами
             или таблицами. LLM должна вернуть JSON, который можно вставить в
             «Импорт JSON».
-          </Text>
-        </div>
-        <div className={styles.actions}>
+          </Text></>} back={<><Button view="flat" onClick={() => navigate(routes.processes)}>
+            ← Техпроцессы
+          </Button></>} actions={<><div className={styles.actions}>
           {copied ? <Label theme="success">Скопировано</Label> : null}
           <Button view="outlined" size="l" onClick={downloadPrompt}>
             Скачать .md
@@ -52,8 +45,7 @@ export function ProcessPromptPage() {
           <Button view="action" size="l" onClick={() => void copyPrompt()}>
             Скопировать промпт
           </Button>
-        </div>
-      </header>
+        </div></>} />
 
       <Card view="outlined" className={styles.card}>
         <div className={styles.cardHeading}>

@@ -36,7 +36,30 @@ function positiveInteger(value: string | null, fallback: number): number {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-export function OperationsTableWidget() {
+export function OperationsTableActions() {
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get('search') ?? '';
+  const includeArchived = searchParams.get('include_archived') === 'true';
+  const groupId = searchParams.get('group_id') ?? '';
+  const sortBy = searchParams.get('sort_by') ?? 'name';
+  const sortOrder = (searchParams.get('sort_order') ?? 'asc') as SortOrder;
+  return <>
+    <ExportExcelButton
+            dataset="operations"
+            params={{
+              ...(search ? { search } : {}),
+              include_archived: includeArchived,
+              ...(groupId && groupId !== 'none' ? {operation_group_id: groupId} : {}),
+              operations_ungrouped: groupId === 'none',
+              sort_by: sortBy,
+              sort_order: sortOrder,
+            }}
+          />
+          <CreateOperationButton defaultGroupId={groupId === "none" ? "" : groupId} />
+  </>;
+}
+
+export function OperationsTableWidget({hideActions = false}: {hideActions?: boolean}) {
   const [selectedId, setSelectedId] = useState<string>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -96,18 +119,7 @@ export function OperationsTableWidget() {
           </Text>
         </div>
         <div className={styles.actions}>
-          <ExportExcelButton
-            dataset="operations"
-            params={{
-              ...(search ? { search } : {}),
-              include_archived: includeArchived,
-              ...(groupId && groupId !== 'none' ? {operation_group_id: groupId} : {}),
-              operations_ungrouped: groupId === 'none',
-              sort_by: sortBy,
-              sort_order: sortOrder,
-            }}
-          />
-          <CreateOperationButton defaultGroupId={groupId === "none" ? "" : groupId} />
+          {!hideActions && <OperationsTableActions />}
         </div>
       </div>
       <div className={styles.filters}>

@@ -28,7 +28,7 @@ const SettingsPage = lazy(() => import("@/pages/BusinessPages").then((m) => ({de
 const ReceiptPage = lazy(() => import("@/pages/BusinessPages").then((m) => ({default: m.ReceiptPage})));
 const RepairsPage = lazy(() => import("@/pages/BusinessPages").then((m) => ({default: m.RepairsPage})));
 import {AppHeader} from "./AppHeader";
-import {PageHelp} from '@/shared/ui/PageHelp';
+import {AppContent} from './AppContent';
 import {canOpenPath, firstAvailablePath} from "@/shared/lib/access";
 const HelpPage = lazy(() => import("@/pages/HelpPage/HelpPage").then((m) => ({default: m.HelpPage})));
 const UsersPage = lazy(() => import("@/pages/UsersPage/UsersPage").then((m) => ({default: m.UsersPage})));
@@ -114,6 +114,7 @@ function AppLayout({ session }: { session: AuthSession }) {
       <RouteMetadata pathname={location.pathname} search={location.search} />
       <PersonalAppearance key={session.username} username={session.username} />
       <AppHeader access={session} username={session.username} pending={logoutMutation.isPending} onLogout={() => logoutMutation.mutate()} />
+      <AppContent>
       {!canOpenPath(session, location.pathname) ? <main className={styles.authError}><Alert theme="warning" title="Нет доступа к разделу" message="Обратитесь к администратору, чтобы получить нужные права." actions={<Button onClick={() => navigate(firstAvailablePath(session))}>Открыть доступный раздел</Button>} /></main> : <Suspense fallback={<div className={styles.routeLoader}>Загрузка…</div>}>
         <Routes>
           <Route path="/help/:chapterId?" element={<HelpPage />} />
@@ -180,6 +181,7 @@ function AppLayout({ session }: { session: AuthSession }) {
           />
         </Routes>
       </Suspense>}
+      </AppContent>
     </div>
   );
 }
@@ -206,8 +208,8 @@ function AuthenticatedApp() {
   if (sessionQuery.isError) {
     if (sessionQuery.error instanceof ApiError && sessionQuery.error.status === 401) {
       if (location.pathname === '/help' || location.pathname.startsWith('/help/')) {
-        return <><header className={styles.topbar}><Button onClick={() => navigate('/')}>Войти в Веб-склад</Button><PageHelp /></header>
-          <Suspense fallback={<div className={styles.routeLoader}>Загрузка…</div>}><Routes><Route path="/help/:chapterId?" element={<HelpPage />} /></Routes></Suspense></>;
+        return <div className={styles.app}><header className={styles.topbar}><Button onClick={() => navigate('/')}>Войти в Веб-склад</Button></header>
+          <AppContent><Suspense fallback={<div className={styles.routeLoader}>Загрузка…</div>}><Routes><Route path="/help/:chapterId?" element={<HelpPage />} /></Routes></Suspense></AppContent></div>;
       }
       return (
         <LoginPage

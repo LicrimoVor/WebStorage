@@ -1,9 +1,25 @@
 .app {
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
   color: var(--g-color-text-primary);
   background:
     radial-gradient(circle at 85% -20%, var(--g-color-base-brand) 0, transparent 28%),
     var(--g-color-base-generic-ultralight);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  .content { overflow-y: scroll; }
 }
 
 .topbar {
@@ -11,6 +27,7 @@
   z-index: 10;
   top: 0;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--g-spacing-3);
   min-height: 68px;

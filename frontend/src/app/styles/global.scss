@@ -15,6 +15,11 @@ html {
   background: var(--g-color-base-background);
 }
 
+html:has([data-app-scroll]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -132,7 +137,7 @@ main form,
   .g-root .g-text-area .g-text-area__control,
   input[type='date'],
   input[type='datetime-local'] {
-    font-size: 16px;
+    font-size: max(16px, var(--g-text-body-1-font-size));
   }
 
   .g-root .g-text-input__content:has(> .g-text-input__label) {

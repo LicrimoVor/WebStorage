@@ -20,7 +20,6 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { routes } from "@/shared/routes";
 import { canOpenPath, type Access } from "@/shared/lib/access";
-import { PageHelp } from "@/shared/ui/PageHelp";
 import { ThemeToggle } from "./providers/ThemeToggle";
 import styles from "./App.module.scss";
 
@@ -138,7 +137,6 @@ export function AppHeader({
         <div className={styles.brandText}>
           <Text variant="header-1">Веб-склад</Text>
         </div>
-        <PageHelp />
         <div className={styles.desktopNavigation}>
           {navigation}
           {userActions}

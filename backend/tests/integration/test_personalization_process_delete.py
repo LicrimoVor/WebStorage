@@ -59,9 +59,14 @@ async def test_palettes_are_private_persisted_and_validated(
         "first-user", frozenset({Role.USER})
     )
     try:
-        saved = await client.put("/api/v1/auth/appearance", json={"light": palette})
+        saved = await client.put(
+            "/api/v1/auth/appearance",
+            json={"light": palette, "font_size": 18, "font_weight": 600},
+        )
         assert saved.status_code == 200, saved.text
         assert (await client.get("/api/v1/auth/appearance")).json()["light"] == palette
+        assert (await client.get("/api/v1/auth/appearance")).json()["font_size"] == 18
+        assert (await client.get("/api/v1/auth/appearance")).json()["font_weight"] == 600
         invalid = await client.put(
             "/api/v1/auth/appearance", json={"light": {**palette, "accent": "red;display:none"}}
         )
@@ -70,11 +75,14 @@ async def test_palettes_are_private_persisted_and_validated(
             "second-user", frozenset({Role.USER})
         )
         assert (await client.get("/api/v1/auth/appearance")).json()["light"] is None
+        assert (await client.get("/api/v1/auth/appearance")).json()["font_size"] == 13
         app.dependency_overrides[get_current_actor] = lambda: Actor(
             "first-user", frozenset({Role.USER})
         )
         assert (await client.get("/api/v1/auth/appearance")).json()["light"] == palette
+        assert (await client.get("/api/v1/auth/appearance")).json()["font_weight"] == 600
         assert (await client.put("/api/v1/auth/appearance", json={})).status_code == 200
         assert (await client.get("/api/v1/auth/appearance")).json()["light"] is None
+        assert (await client.get("/api/v1/auth/appearance")).json()["font_weight"] == 400
     finally:
         app.dependency_overrides.pop(get_current_actor, None)
