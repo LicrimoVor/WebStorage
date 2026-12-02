@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {Alert, Button, Dialog, Loader, Pagination, Table, type TableColumnConfig} from '@gravity-ui/uikit';
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 import {useState} from 'react';
@@ -55,8 +56,7 @@ export function TrashPage() {
     </div>},
   ];
   return <main className={styles.root}>
-    <h1>Корзина</h1>
-    <p>Удалённые записи можно восстановить вместе с их сохранёнными данными и связями.</p>
+    <PageHeader title="Корзина" description="Удалённые записи можно восстановить вместе с их сохранёнными данными и связями." />
     {query.isPending && <Loader />}
     {query.isError && <Alert theme="danger" message={getErrorMessage(query.error)}
       actions={<Button onClick={() => query.refetch()}>Повторить</Button>} />}

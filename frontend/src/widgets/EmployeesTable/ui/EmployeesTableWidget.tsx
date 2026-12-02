@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {useState} from 'react';
 import {EmployeeDetails} from './EmployeeDetails';
 import {Select, TextInput} from '@/shared/ui/FormControls';
@@ -74,14 +75,8 @@ export function EmployeesTableWidget() {
   );
   const hasFilters = Boolean(search) || includeInactive;
   return (
-    <Card className={styles.root} view="outlined">
-      <div className={styles.heading}>
-        <div>
-          <Text as="h2" variant="header-2">
-            Сотрудники
-          </Text>
-        </div>
-        <div className={styles.actions}>
+    <>
+      <PageHeader title="Персонал" actions={<>
           <ExportExcelButton
             dataset="employees"
             params={{
@@ -92,8 +87,8 @@ export function EmployeesTableWidget() {
             }}
           />
           <CreateEmployeeButton />
-        </div>
-      </div>
+        </>} />
+      <Card className={styles.root} view="outlined">
       <div className={styles.filters}>
         <TextInput
           type="search"
@@ -183,5 +178,6 @@ export function EmployeesTableWidget() {
       )}
       {selectedId && <EmployeeDetails id={selectedId} onClose={() => setSelectedId(undefined)} renderActions={renderActions} />}
     </Card>
+    </>
   );
 }

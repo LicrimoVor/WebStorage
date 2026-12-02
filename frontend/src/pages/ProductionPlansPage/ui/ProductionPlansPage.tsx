@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {ReleasedStock} from './ReleasedStock';
 import {PlanProduction} from './PlanProduction';
 import {Select, TextInput} from '@/shared/ui/FormControls';
@@ -482,13 +483,7 @@ function PlanningListPage() {
   const summary = useProductionPlanSummaryQuery();
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <div>
-          <Text as="h1" variant="display-1">
-            Планирование производства
-          </Text>
-        </div>
-        <div className={styles.headerActions}>
+      <PageHeader title="Планирование производства" actions={<><div className={styles.headerActions}>
           <ExportExcelButton
             dataset="production_plans"
             params={status === "all" ? {} : { plan_status: status }}
@@ -499,8 +494,7 @@ function PlanningListPage() {
             label="Выпуск Excel"
           />
           <CreatePlanButton />
-        </div>
-      </header>
+        </div></>} />
       <div className={styles.summaryGrid}>
         <Card view="outlined">
           <Text color="secondary">Активных планов</Text>

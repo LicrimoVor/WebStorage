@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {ProcessSettings} from './ProcessSettings';
 import {Select} from '@/shared/ui/FormControls';
 import {Alert, Button, Card, Label, Skeleton, Text} from '@gravity-ui/uikit';
@@ -171,38 +172,10 @@ export function ProcessEditorPage() {
 
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <div className={styles.titleBlock}>
-          <Button view="flat" onClick={() => navigate(routes.processes)}>
-            ← К списку
-          </Button>
-          <div>
-            <div className={styles.titleLine}>
-              <Text as="h1" variant="display-1">
-                {process.name}
-              </Text>
-              {version ? (
-                <Label theme={statusView[version.status].theme} size="m">
-                  {statusView[version.status].text}
-                </Label>
-              ) : null}
-            </div>
-            <Text as="p" color="secondary" className={styles.description}>
-              Результат: {process.output_item_name ?? "не сопоставлен"}
-            </Text>
-          </div>
-        </div>
-        <Card view="outlined" className={styles.metric}>
-          <Text color="secondary">Автор версии</Text>
-          <Text variant="body-2">{version?.created_by ?? "—"}</Text>
-        </Card>
-        <Card view="outlined" className={styles.metric}>
-          <Text color="secondary">Изменена</Text>
-          <Text variant="body-2">
-            {version ? formatDateTime(version.updated_at) : "—"}
-          </Text>
-        </Card>
-        <div className={styles.toolbar}>
+      <PageHeader title={process.name}
+        back={<Button view="flat" onClick={() => navigate(routes.processes)}>← К списку</Button>}
+        description={<>Результат: {process.output_item_name ?? "не сопоставлен"} {version ? <Label theme={statusView[version.status].theme} size="m">{statusView[version.status].text}</Label> : null}</>}
+        actions={<div className={styles.toolbar}>
           <ProcessSettings process={process} versions={versionsQuery.data.items} beforeOpen={async () => canvasRef.current?.save()} />
           <Select
             options={versionOptions}
@@ -240,8 +213,19 @@ export function ProcessEditorPage() {
               Активировать
             </Button>
           ) : null}
-        </div>
-      </header>
+        </div>} />
+      <div className={styles.summary}>
+        <Card view="outlined" className={styles.metric}>
+          <Text color="secondary">Автор версии</Text>
+          <Text variant="body-2">{version?.created_by ?? "—"}</Text>
+        </Card>
+        <Card view="outlined" className={styles.metric}>
+          <Text color="secondary">Изменена</Text>
+          <Text variant="body-2">
+            {version ? formatDateTime(version.updated_at) : "—"}
+          </Text>
+        </Card>
+      </div>
 
       {mutationError ? (
         <Alert

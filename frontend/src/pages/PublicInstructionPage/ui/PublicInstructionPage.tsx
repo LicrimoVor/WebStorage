@@ -7,7 +7,7 @@ import {
   usePublicOperationInstructionQuery,
 } from '@/entities/OperationInstruction';
 import {formatDateTime, usePageMetadata} from '@/shared/lib';
-import {PageHelp} from '@/shared/ui/PageHelp';
+import {PageHeader} from '@/shared/ui/PageHeader';
 
 import styles from './PublicInstructionPage.module.scss';
 
@@ -40,26 +40,19 @@ export function PublicInstructionPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <PageHelp />
-        <div>
+      <PageHeader title={query.data.operation_name} description={<>
           <Text color="secondary" variant="subheader-1">
             Производственная инструкция
-          </Text>
-          <Text as="h1" variant="display-2">
-            {query.data.operation_name}
           </Text>
           <Text as="h2" variant="header-1">
             {query.data.title}
           </Text>
-        </div>
-        <div className={styles.meta}>
+        </>} actions={<><div className={styles.meta}>
           <Label theme="success">v{query.data.version_number}</Label>
           <Text color="secondary">
             Опубликовано {formatDateTime(query.data.published_at)}
           </Text>
-        </div>
-      </header>
+        </div></>} />
 
       <article
         className={styles.markdown}

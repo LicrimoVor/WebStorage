@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {Select} from '@/shared/ui/FormControls';
 import {ChartColumn} from '@gravity-ui/icons';
 import {Alert, Button, Card, PlaceholderContainer, Skeleton, Table, Text, type TableColumnConfig, type TableDataItem} from '@gravity-ui/uikit';
@@ -279,14 +280,9 @@ export function AnalyticsPage() {
 
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <div>
-          <Text as="h1" variant="display-1">Аналитика</Text>
-          <Text color="secondary">
+      <PageHeader title="Аналитика" description={<><Text color="secondary">
             Производство, продажи, склад и персонал в одном отчёте
-          </Text>
-        </div>
-        <div className={styles.periodControls}>
+          </Text></>} actions={<><div className={styles.periodControls}>
           <Select
             label="Период"
             options={periodOptions}
@@ -324,8 +320,7 @@ export function AnalyticsPage() {
               date_to: endIso(dateTo),
             }}
           />
-        </div>
-      </header>
+        </div></>} />
 
       {query.isPending ? (
         <Skeleton className={styles.loading} />

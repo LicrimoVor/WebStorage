@@ -1807,6 +1807,17 @@ export interface components {
         Appearance: {
             light?: components["schemas"]["Palette"] | null;
             dark?: components["schemas"]["Palette"] | null;
+            /**
+             * Font Size
+             * @default 13
+             */
+            font_size: number;
+            /**
+             * Font Weight
+             * @default 400
+             * @enum {integer}
+             */
+            font_weight: 400 | 500 | 600 | 700;
         };
         /** AuditEventList */
         AuditEventList: {

@@ -53,7 +53,34 @@ function positiveInteger(value: string | null, fallback: number): number {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-export function MaterialsTableWidget({kind = 'all', hideCreate = false}: {kind?: 'all' | 'semi_finished' | 'product'; hideCreate?: boolean}) {
+export function MaterialsTableActions({kind = 'all', hideCreate = false}: {kind?: 'all' | 'semi_finished' | 'product'; hideCreate?: boolean}) {
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get('search') ?? '';
+  const sortBy = searchParams.get('sort_by') ?? 'name';
+  const sortOrder = (searchParams.get('sort_order') ?? 'asc') as SortOrder;
+  const availability = (searchParams.get('availability') ?? 'all') as AvailabilityFilter;
+  const deficitOnly = searchParams.get('deficit_only') === 'true';
+  const groupId = searchParams.get('group_id') ?? '';
+  const productId = searchParams.get('product_id') ?? '';
+  return <>
+    {kind === 'product' && <ReleaseProductsButton />}
+          {kind === 'all' && <ExportExcelButton
+            dataset="materials"
+            label="Экспорт материалов"
+            params={{
+              ...(search ? { search } : {}),
+              sort_by: sortBy,
+              sort_order: sortOrder,
+              availability,
+              deficit_only: deficitOnly,
+              ...(groupId ? {group_id: groupId} : {}),
+              ...(productId ? {product_id: productId} : {}),
+            }}
+          />}
+          {!hideCreate && (kind === 'all' ? <><CreateMaterialButton defaultGroupId={groupId} /><CreateManufacturedItemButton defaultGroupId={groupId} buttonLabel="Создать полуфабрикат" /></> : <CreateManufacturedItemButton defaultIsProduct={kind === 'product'} buttonLabel={kind === 'product' ? 'Создать продукт' : 'Создать полуфабрикат'} />)}</>;
+}
+
+export function MaterialsTableWidget({kind = 'all', hideCreate = false, hideActions = false}: {kind?: 'all' | 'semi_finished' | 'product'; hideCreate?: boolean; hideActions?: boolean}) {
   const session = useAuthSessionQuery();
   const admin = Boolean(session.data && isAdmin(session.data));
   const [selected, setSelected] = useState<Material & {kind?: string}>();
@@ -143,21 +170,7 @@ export function MaterialsTableWidget({kind = 'all', hideCreate = false}: {kind?:
         </div>
         <div className={styles.actions}>
           {admin && selectedRows.length > 0 && <Button view="outlined-danger" disabled={deleteMutation.isPending} onClick={() => {deleteMutation.reset(); setDeleteOpen(true);}}>Удалить ({selectedRows.length})</Button>}
-          {kind === 'product' && <ReleaseProductsButton />}
-          {kind === 'all' && <ExportExcelButton
-            dataset="materials"
-            label="Экспорт материалов"
-            params={{
-              ...(search ? { search } : {}),
-              sort_by: sortBy,
-              sort_order: sortOrder,
-              availability,
-              deficit_only: deficitOnly,
-              ...(groupId ? {group_id: groupId} : {}),
-              ...(productId ? {product_id: productId} : {}),
-            }}
-          />}
-          {!hideCreate && (kind === 'all' ? <><CreateMaterialButton defaultGroupId={groupId} /><CreateManufacturedItemButton defaultGroupId={groupId} buttonLabel="Создать полуфабрикат" /></> : <CreateManufacturedItemButton defaultIsProduct={kind === 'product'} buttonLabel={kind === 'product' ? 'Создать продукт' : 'Создать полуфабрикат'} />)}
+          {!hideActions && <MaterialsTableActions kind={kind} hideCreate={hideCreate} />}
         </div>
       </div>
 

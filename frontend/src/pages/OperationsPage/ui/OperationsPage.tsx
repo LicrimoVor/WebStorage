@@ -1,3 +1,5 @@
+import {OperationsTableActions} from '@/widgets/OperationsTable/ui/OperationsTableWidget';
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {GroupTree} from '@/shared/ui/GroupTree';
 import { Alert } from "@gravity-ui/uikit";
 import { ImportCatalogButton } from "@/features/ImportCatalog/ImportCatalogButton";
@@ -21,11 +23,8 @@ export function OperationsPage() {
   };
   return (
     <main className={styles.page}>
-      <header className={styles.row}>
-        <h1>Операции</h1>
-        <ImportCatalogButton kind="operations" />
-        <ManageOperationGroups />
-      </header>
+      <PageHeader title="Операции" actions={<><ImportCatalogButton kind="operations" />
+        <ManageOperationGroups /><OperationsTableActions /></>} />
       <div className={styles.warehouse}>
         <aside className={styles.sidebar} aria-label="Группы операций">
           <GroupTree groups={groups.data ?? []} selected={current} onSelect={select} allLabel={"\u0412\u0441\u0435 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0438"} ungrouped />
@@ -33,7 +32,7 @@ export function OperationsPage() {
             <Alert theme="danger" message={getErrorMessage(groups.error)} />
           )}
         </aside>
-        <OperationsTableWidget />
+        <OperationsTableWidget hideActions />
       </div>
     </main>
   );

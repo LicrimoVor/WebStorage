@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {Select, TextInput} from '@/shared/ui/FormControls';
 import { ArrowLeft, Picture } from "@gravity-ui/icons";
 import {Alert, Box, Button, Card, Icon, Label, Skeleton, Table, Text, type TableColumnConfig} from '@gravity-ui/uikit';
@@ -251,16 +252,9 @@ export function StockRevisionPage() {
   }
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <div>
-          <Button view="flat" onClick={() => navigate(routes.warehouse)}>
+      <PageHeader title="Ревизия" back={<><Button view="flat" onClick={() => navigate(routes.warehouse)}>
             <Icon data={ArrowLeft} /> Назад на склад
-          </Button>
-          <Text as="h1" variant="display-1">
-            Ревизия
-          </Text>
-        </div>
-        <div className={styles.headerActions}>
+          </Button></>} actions={<><div className={styles.headerActions}>
           <ImportStockJson mode="revision" catalog={rowsQuery.data ?? []} disabled={!draftReady || !rowsQuery.data || rowsQuery.isError || mutation.isPending}
             onImport={(document) => {
               setValues((current) => ({...current, ...Object.fromEntries(document.entries.map((entry) => [`${entry.type}:${entry.id}`, entry.quantity]))}));
@@ -268,8 +262,7 @@ export function StockRevisionPage() {
               mutation.reset();
             }} />
           <ManageInventoryGroupsButton />
-        </div>
-      </header>
+        </div></>} />
 
       <Card view="outlined" className={styles.card}>
         <div className={styles.filterHeading}>

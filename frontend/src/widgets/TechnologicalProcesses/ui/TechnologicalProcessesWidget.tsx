@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {useInventoryGroupsQuery} from '@/entities/InventoryGroup';
 import {JsonImportButton, JsonImportDialog} from '@/shared/ui/JsonImportDialog';
 import {PROCESS_LLM_PROMPT} from '@/shared/lib/processLlmPrompt';
@@ -337,18 +338,12 @@ export function TechnologicalProcessesWidget() {
   );
   const hasFilters = Boolean(search) || includeArchived;
   return (
-    <Card className={styles.root} view="outlined">
-      <div className={styles.heading}>
-        <div>
-          <Text as="h2" variant="header-2">
-            Технологические процессы
-          </Text>
-        </div>
-        <div className={styles.headingActions}>
+    <>
+      <PageHeader title="Техпроцессы" actions={<>
           <ImportProcessButton />
           <CreateProcessButton />
-        </div>
-      </div>
+        </>} />
+      <Card className={styles.root} view="outlined">
       <div className={styles.filters}>
         <TextInput
           type="search"
@@ -434,5 +429,6 @@ export function TechnologicalProcessesWidget() {
         </div>
       )}
     </Card>
+    </>
   );
 }

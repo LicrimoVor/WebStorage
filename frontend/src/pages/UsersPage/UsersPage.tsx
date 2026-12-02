@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {TextInput} from '@/shared/ui/FormControls';
 import {PersonPlus, Pencil} from '@gravity-ui/icons';
 import {Alert, Button, Checkbox, Dialog, Icon} from '@gravity-ui/uikit';
@@ -65,9 +66,7 @@ export function UsersPage() {
   const query = useQuery({queryKey: ['users'], queryFn: () => apiRequest<User[]>('/users')});
   const [editing, setEditing] = useState<User | null | undefined>();
   return <main className={styles.page}>
-    <Link to="/settings">← Настройки</Link>
-    <header><div><h1>Пользователи</h1><p>Учётные записи и доступ к разделам приложения.</p></div>
-      <Button view="action" onClick={() => setEditing(null)}><Icon data={PersonPlus} />Добавить пользователя</Button></header>
+    <PageHeader back={<Link to="/settings">← Настройки</Link>} title="Пользователи" description={<><p>Учётные записи и доступ к разделам приложения.</p></>} actions={<><Button view="action" onClick={() => setEditing(null)}><Icon data={PersonPlus} />Добавить пользователя</Button></>} />
     {query.isPending && <p>Загрузка пользователей…</p>}
     {query.isError && <Alert theme="danger" message={getErrorMessage(query.error)} />}
     <div className={styles.list}>{query.data?.map((user) => <article key={user.id} className={styles.card}>

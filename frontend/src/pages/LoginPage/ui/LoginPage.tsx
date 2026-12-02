@@ -45,10 +45,10 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
           <Icon data={Lock} size={28} />
         </div>
         <div className={styles.heading}>
-          <PageHelp path="/login" />
           <Text as="h1" variant="display-1">
             Вход в Веб-склад
           </Text>
+          <PageHelp path="/login" />
         </div>
         <form className={styles.form} onSubmit={submit}>
           {errorMessage ? (

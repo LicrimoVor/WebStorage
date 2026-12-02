@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import {TextInput} from '@/shared/ui/FormControls';
 import {Person} from '@gravity-ui/icons';
 import {Alert, Button, Icon, Label, Loader} from '@gravity-ui/uikit';
@@ -65,7 +66,7 @@ function PasswordForm() {
 export function ProfilePage() {
   const profile = useAuthProfileQuery();
   return <main className={styles.page}>
-    <h1>Профиль пользователя</h1>
+    <PageHeader title="Профиль пользователя" />
     {profile.isPending && <Loader />}
     {profile.isError && <Alert theme="danger" message={getErrorMessage(profile.error)} />}
     {profile.data && <>

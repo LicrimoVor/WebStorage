@@ -1,3 +1,4 @@
+import {PageHeader} from '@/shared/ui/PageHeader';
 import { FundingSplit } from "@/entities/Funding/FundingSplit";
 import { useFundingSplit, fundingTotal } from "@/entities/Funding/split";
 import { Select, TextInput } from "@/shared/ui/FormControls";
@@ -473,11 +474,7 @@ export function SalesPage() {
   };
   return (
     <main className={styles.root}>
-      <header className={styles.header}>
-        <Text as="h1" variant="display-1">
-          Продажи
-        </Text>
-        <div className={styles.headerActions}>
+      <PageHeader title="Продажи" actions={<><div className={styles.headerActions}>
           <ExportExcelButton
             dataset="sales"
             params={{
@@ -487,8 +484,7 @@ export function SalesPage() {
             }}
           />
           <RegisterSaleButton />
-        </div>
-      </header>
+        </div></>} />
       <div className={styles.summary}>
         <Card view="outlined">
           <Text color="secondary">Выручка</Text>
